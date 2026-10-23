@@ -1,0 +1,104 @@
+{
+  "number": 14,
+  "slug": "workflow-patterns",
+  "title": "Build a Durable Study Pack",
+  "goal": "Compare real Temporal sequential/parallel activity execution and retain partial failures.",
+  "port": 8293,
+  "knowledge": {
+    "about": "Chapter 14: Build a Durable Study Pack. Compare real Temporal sequential/parallel activity execution and retain partial failures. Original partial v1.1 draft corpus; no real-device writes, independently approved content or production identity claim.",
+    "concept": "Compare real Temporal sequential/parallel activity execution and retain partial failures. Try one valid request and retain the denied/adverse comparison.",
+    "architecture": "React -> typed API -> actual Temporal server backed by PostgreSQL -> separate workflow-worker -> three native MCP activities -> validated study pack. Temporal UI shows real history; the workflow contains no direct database or network I/O.",
+    "patterns": "Replay-safe sequential/parallel orchestration, bounded fan-out, explicit partial failure, request-key conflict detection and actual worker-restart recovery.",
+    "formulas": "Exactly three admitted activity attempts. Controlled per-activity delay is explicit; elapsed_ms measures actual workflow duration, not a production speedup claim.",
+    "glossary": "Workflow: durable orchestration history. Activity: I/O outside replay. Fan-out: bounded concurrent tasks. Partial: verified parts plus visible failures. Replay: rebuilding state from recorded history, not issuing duplicate completed activities.",
+    "models": "The new labs use deterministic routing, source/arithmetic checks and candidate plans. Azure remains opt-in for the shared comparison proposer, not authorization. No live-Azure, learner-success or model-reflection claim is implied.",
+    "code": "chapter_features.py registers the chapter API. routing.py and separate specialist modules implement Chapter 13. pack_workflow.py/workflow_worker.py separate durable orchestration and I/O in Chapter 14. planning.py/planner_agent.py run Chapter 15's actual graph. lab_contracts.py shares source and arithmetic oracles.",
+    "tools": "Python, FastAPI, Pydantic, SQLAlchemy, PostgreSQL, native MCP, React, TypeScript, Vite, Docker Compose, pytest and Playwright. Temporal actually runs Chapter 14 with its UI and worker; LangGraph actually runs Chapter 15. Installed dependencies are not claimed as execution by other chapters. No embeddings/vector service."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Where does workflow orchestration execute?",
+      "options": [
+        "Actual Temporal workflow history",
+        "Only CSS",
+        "Only browser memory",
+        "An unused logo"
+      ],
+      "correct": 0,
+      "explanation": "Actual Temporal workflow history."
+    },
+    {
+      "id": "q2",
+      "question": "What must a fair mode comparison share?",
+      "options": [
+        "Only its title",
+        "The same three tasks, inputs and allowances",
+        "Only the screenshot",
+        "Only a secret"
+      ],
+      "correct": 1,
+      "explanation": "The same three tasks, inputs and allowances."
+    },
+    {
+      "id": "q3",
+      "question": "What happens below the three-task allowance?",
+      "options": [
+        "Start an unbounded fan-out",
+        "Hide a task",
+        "Deny before starting work",
+        "Raise the cap"
+      ],
+      "correct": 2,
+      "explanation": "Deny before starting work."
+    },
+    {
+      "id": "q4",
+      "question": "What does one failed part produce?",
+      "options": [
+        "A complete successful pack",
+        "A hidden skip",
+        "A provider switch",
+        "A partial result with a failed row"
+      ],
+      "correct": 3,
+      "explanation": "A partial result with a failed row."
+    },
+    {
+      "id": "q5",
+      "question": "What should a repeated key with changed input do?",
+      "options": [
+        "Create a second hidden workflow",
+        "Conflict",
+        "Overwrite history",
+        "Guess the request"
+      ],
+      "correct": 1,
+      "explanation": "Conflict."
+    },
+    {
+      "id": "q6",
+      "question": "Does a controlled delay establish a production speedup?",
+      "options": [
+        "Yes",
+        "Only in parallel",
+        "No",
+        "Only in PostgreSQL"
+      ],
+      "correct": 2,
+      "explanation": "No."
+    },
+    {
+      "id": "q7",
+      "question": "What proves durable recovery here?",
+      "options": [
+        "Actual worker restart and native history with three activities",
+        "A static diagram",
+        "A fabricated trace",
+        "A green badge alone"
+      ],
+      "correct": 0,
+      "explanation": "Actual worker restart and native history with three activities."
+    }
+  ]
+}

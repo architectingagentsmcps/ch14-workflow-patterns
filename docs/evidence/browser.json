@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "chapter": 14,
+  "checks": [
+    "chapter-specific overview",
+    "actual sequential/parallel workflow results and visible partial activity failure",
+    "actual Temporal UI history for the just-executed workflow",
+    "390px layout has no document-level horizontal overflow",
+    "shared three-policy native MCP baseline preserved",
+    "actual API inventory and self-hosted Swagger",
+    "specific flashcards and actual relevant source inspection",
+    "seven original formative questions graded"
+  ],
+  "page_errors": [],
+  "scope": "Actual author-machine browser, not independent learner proof"
+}
